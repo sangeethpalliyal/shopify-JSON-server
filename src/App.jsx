@@ -1,8 +1,10 @@
 import React from 'react'
+import { RouterProvider } from 'react-router'
+import { router } from './routes/AppRoute'
 
 const App = () => {
   return (
-    <div>App</div>
+    <RouterProvider router={router}/>
   )
 }
 
