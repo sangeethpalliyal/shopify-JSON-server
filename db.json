@@ -1,0 +1,79 @@
+{
+  "products": [
+    {
+      "id": "p1",
+      "title": "Wireless Headphones",
+      "description": "Comfortable wireless headphones with rich sound and long battery life.",
+      "price": 79.99,
+      "category": "Electronics",
+      "image": "https://images.unsplash.com/photo-150"
+    },
+    {
+      "id": "p2",
+      "title": "Minimal Backpack",
+      "description": "A lightweight everyday backpack with a padded laptop sleeve.",
+      "price": 49.5,
+      "category": "Fashion",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62"
+    },
+    {
+      "id": "p3",
+      "title": "Smart Watch",
+      "description": "Track your activity, notifications and daily wellness in style.",
+      "price": 119,
+      "category": "Electronics",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30"
+    },
+    {
+      "id": "p5",
+      "title": "Classic Sneakers",
+      "description": "Versatile everyday sneakers with a soft cushioned sole.",
+      "price": 65,
+      "category": "Fashion",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+    },
+    {
+      "id": "p6",
+      "title": "Coffee Maker",
+      "description": "Easy-to-use coffee maker for your morning routine.",
+      "price": 59.99,
+      "category": "Home",
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
+    },
+    {
+      "id": "p7",
+      "title": "Bluetooth Speaker",
+      "description": "Portable speaker with clear audio and punchy bass.",
+      "price": 42,
+      "category": "Electronics",
+      "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1"
+    },
+    {
+      "id": "p8",
+      "title": "Cotton T-Shirt",
+      "description": "Soft cotton crew-neck tee with a comfortable regular fit.",
+      "price": 19.99,
+      "category": "Fashion",
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+    }
+  ],
+  "categories": [
+    {
+      "id": "c1",
+      "name": "Electronics"
+    },
+    {
+      "id": "c2",
+      "name": "Fashion"
+    },
+    {
+      "id": "c3",
+      "name": "Home"
+    }
+  ],
+  "users": [],
+  "orders": [],
+  "cart": [],
+  "wishlist": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
