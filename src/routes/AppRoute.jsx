@@ -3,6 +3,8 @@ import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/user/Home";
 import Register from "../pages/auth/Register";
 import Login from "../pages/auth/Login";
+import ProtectedRoute from "../components/common/ProtectedRoute";
+import Profile from "../pages/user/Profile";
 
 
 export const router = createBrowserRouter([
@@ -13,6 +15,14 @@ export const router = createBrowserRouter([
             {index:true,element:<Home/>},
             {path:"/register",element:<Register/>},
             {path:"/login",element:<Login/>},
+            {
+                path:"profile",
+                element:(
+                    <ProtectedRoute>
+                        <Profile/>
+                    </ProtectedRoute>
+                )
+            }   
         ]
     }
 ])

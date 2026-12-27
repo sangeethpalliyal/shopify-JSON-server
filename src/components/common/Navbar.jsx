@@ -74,27 +74,27 @@ const Navbar = () => {
             {
               user ? (
                 <div className="flex items-center gap-1.5 pl-1">
-                  <Link
-                  to='/profile'
-                  className="hidden items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50 py-1.5 pr-3.5 pl-2 text-sm font-medium text-slate-800 transition hover:border-slate-300 hover:bg-white sm:flex"
-                  >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white">
-                      <User size={13}/>
-                      <span className="max-w-28 truncate">{user.name}</span>
-                  </span>
-                  </Link>
-                  <button
-                  type="submit"
-                  onClick={() => {
-                    logout();
-                    navigate("/")
-                  }}
-                  title="Logout"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-600 transition hover:border-red-200 hover:text-red-600 hover:bg-red-50 active:scale-95"
-                  >
-                    <LogOut size={17}/>
-                  </button>
-                </div>
+              <Link
+                to="/profile"
+                className="hidden items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50 py-1.5 pr-3.5 pl-2 text-sm font-medium text-slate-800 transition hover:border-slate-300 hover:bg-white sm:flex"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white">
+                  <User size={13} />
+                </span>
+                <span className="max-w-28 truncate">{user.name}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  navigate("/");
+                }}
+                title="Logout"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 active:scale-95"
+              >
+                <LogOut size={17} />
+              </button>
+            </div>
               ) : (
                 <div className="felx items-center gap-2 pl-1">
                   <Link

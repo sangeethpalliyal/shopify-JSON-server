@@ -71,7 +71,15 @@
       "name": "Home"
     }
   ],
-  "users": [],
+  "users": [
+    {
+      "name": "meenu",
+      "email": "meenu@gmail.com",
+      "password": "san123",
+      "role": "user",
+      "id": "RdZ-N9CKL_w"
+    }
+  ],
   "orders": [],
   "cart": [],
   "wishlist": [],

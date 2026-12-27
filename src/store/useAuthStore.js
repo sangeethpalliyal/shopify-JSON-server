@@ -61,7 +61,7 @@ export const useAuthStore = create(
           }
         }
 
-        const updated = await api.updateProfile(user.id, data);
+        const updated = await api.updateUser(user.id, data);
         set({ user: { ...user, ...updated } });
         return updated;
       },
