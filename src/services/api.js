@@ -39,6 +39,6 @@ export const api = {
 
     wishlist:(userId) => request(`/wishlist?userId=${encodeURIComponent(userId)}`),
     addWishlistItem:(data) => request("/wishlist",{method:"POST",body:JSON.stringify(data)}),
-    deleteWishlist:(id) => request(`/wishlist/${id}`,{method:"DELETE"})
+    deleteWishlistItem:(id) => request(`/wishlist/${id}`,{method:"DELETE"})
      
 }

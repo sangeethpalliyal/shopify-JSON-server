@@ -78,6 +78,13 @@
       "password": "san123",
       "role": "user",
       "id": "RdZ-N9CKL_w"
+    },
+    {
+      "name": "sangeeth",
+      "email": "san@gmail.com",
+      "password": "san123",
+      "role": "user",
+      "id": "URQVy-cyF5Y"
     }
   ],
   "orders": [],
