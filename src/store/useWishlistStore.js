@@ -21,7 +21,7 @@ export const useWishlistStore = create((set,get) => ({
         const existing = get().items.find((p) => p.productId === productId);
 
         if(existing) {
-            await api.deleteWishlist(existing.id);
+            await api.deleteWishlistItem(existing.id);
             set((state) => ({
                 items:state.items.filter((p) => p.id !== existing.id)
             }))

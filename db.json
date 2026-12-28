@@ -88,7 +88,19 @@
     }
   ],
   "orders": [],
-  "cart": [],
+  "cart": [
+    {
+      "title": "Minimal Backpack",
+      "description": "A lightweight everyday backpack with a padded laptop sleeve.",
+      "price": 49.5,
+      "category": "Fashion",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62",
+      "productId": "p2",
+      "userId": "RdZ-N9CKL_w",
+      "quantity": 1,
+      "id": "heQUSkoQIbc"
+    }
+  ],
   "wishlist": [],
   "$schema": "./node_modules/json-server/schema.json"
 }
