@@ -1,14 +1,15 @@
-import React, { useState } from 'react'
-import { useAuthStore } from '../../store/useAuthStore'
+import React, { useState } from "react";
+import { useAuthStore } from "../../store/useAuthStore";
 import { User, Mail, Shield, Check, Save } from "lucide-react";
+
 const Profile = () => {
   const user = useAuthStore((state) => state.user);
   const updateProfile = useAuthStore((state) => state.updateProfile);
-  const[name,setName] = useState(user?.name || "");
-  const[email,setEmail] = useState(user?.email || "");
-  const[saved,setSaved] = useState(false);
-  const[busy,setBusy] = useState(false);
-  const[error,setError] = useState("");
+  const [name, setName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
+  const [saved, setSaved] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   const submit = async (e) => {
     e.preventDefault();
@@ -16,105 +17,124 @@ const Profile = () => {
     setBusy(true);
     setSaved(false);
     try {
-      await updateProfile({name:name.trim(),email:email.trim()});
+      await updateProfile({ name: name.trim(), email: email.trim() });
       setSaved(true);
     } catch (error) {
-      setError(error?.message || "Could not update the profile")
+      setError(error?.message || "Could not update the profile");
+    } finally {
+      setBusy(false);
     }
-  }
+  };
+
   return (
-   <section className="min-h-[calc(100vh-4rem)] w-full bg-slate-50/70">
-      <div className="w-full border-b border-slate-200/80 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-blue-600" />
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.2em] text-blue-600 uppercase">
-              <User size={13} />
+    <section className="min-h-[calc(100vh-4rem)] w-full bg-[#0A0A0A] text-white">
+      <div className="w-full border-b border-white/15">
+        <div className="flex flex-col justify-between gap-4 px-6 py-10 sm:flex-row sm:items-end sm:px-8">
+          <div>
+            <div className="inline-flex items-center gap-2 bg-[#C8F135] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#0A0A0A]">
+              <User size={12} strokeWidth={2.5} />
               Account
-            </span>
+            </div>
+            <h1 className="mt-4 text-4xl font-black uppercase italic leading-none tracking-[-0.04em] text-white sm:text-5xl">
+              My profile
+            </h1>
           </div>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-            My profile
-          </h1>
+
+          {user?.role && (
+            <div className="inline-flex items-center gap-2 border border-white/15 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-300">
+              <Shield size={13} className="text-[#C8F135]" strokeWidth={2.2} />
+              <span>{user.role}</span>
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="mx-auto max-w-xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-xl px-4 py-12 sm:px-6 lg:px-8">
         <form
           onSubmit={submit}
-          className="space-y-5 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8"
+          className="divide-y divide-white/15 border border-white/15 bg-[#0F0F0F]"
         >
-          <label className="block text-sm font-semibold text-slate-900">
-            <span className="mb-1.5 inline-flex items-center gap-2">
-              <User size={15} className="text-blue-600" />
-              Name
-            </span>
-            <input
-              type="text"
-              required
-              className="mt-1 w-full rounded-2xl border border-slate-300 bg-slate-50/60 px-4 py-3 text-sm font-normal text-slate-950 outline-none transition focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setSaved(false);
-              }}
-            />
-          </label>
+          <div className="p-6 sm:p-7">
+            <label className="block">
+              <span className="mb-3 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-neutral-300">
+                <User size={14} className="text-[#C8F135]" strokeWidth={2.2} />
+                Name
+              </span>
+              <input
+                type="text"
+                required
+                className="w-full border border-white/15 bg-[#0A0A0A] px-4 py-3.5 text-sm font-medium text-white outline-none transition-colors focus:border-[#C8F135]"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  setSaved(false);
+                }}
+              />
+            </label>
+          </div>
 
-          <label className="block text-sm font-semibold text-slate-900">
-            <span className="mb-1.5 inline-flex items-center gap-2">
-              <Mail size={15} className="text-blue-600" />
-              Email
-            </span>
-            <input
-              type="email"
-              required
-              className="mt-1 w-full rounded-2xl border border-slate-300 bg-slate-50/60 px-4 py-3 text-sm font-normal text-slate-950 outline-none transition focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setSaved(false);
-              }}
-            />
-          </label>
+          <div className="p-6 sm:p-7">
+            <label className="block">
+              <span className="mb-3 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-neutral-300">
+                <Mail size={14} className="text-[#C8F135]" strokeWidth={2.2} />
+                Email
+              </span>
+              <input
+                type="email"
+                required
+                className="w-full border border-white/15 bg-[#0A0A0A] px-4 py-3.5 text-sm font-medium text-white outline-none transition-colors focus:border-[#C8F135]"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setSaved(false);
+                }}
+              />
+            </label>
+          </div>
 
-          <label className="block text-sm font-semibold text-slate-900">
-            <span className="mb-1.5 inline-flex items-center gap-2">
-              <Shield size={15} className="text-blue-600" />
-              Role
-            </span>
-            <input
-              disabled
-              value={user?.role || ""}
-              className="mt-1 w-full cursor-not-allowed rounded-2xl border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-medium text-slate-500 capitalize"
-            />
-          </label>
+          <div className="p-6 sm:p-7">
+            <label className="block">
+              <span className="mb-3 inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-neutral-300">
+                <Shield
+                  size={14}
+                  className="text-[#C8F135]"
+                  strokeWidth={2.2}
+                />
+                Role
+              </span>
+              <input
+                disabled
+                value={user?.role || ""}
+                className="w-full cursor-not-allowed border border-white/10 bg-white/[0.04] px-4 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-neutral-400"
+              />
+            </label>
+          </div>
 
           {error && (
-            <p className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+            <div className="bg-red-950/50 px-6 py-4 text-xs font-bold uppercase tracking-[0.12em] text-red-300 sm:px-7">
               {error}
-            </p>
+            </div>
           )}
 
           {saved && (
-            <p className="inline-flex w-full items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
-              <Check size={16} />
+            <div className="inline-flex w-full items-center gap-2.5 bg-[#C8F135]/10 px-6 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#C8F135] sm:px-7">
+              <Check size={15} strokeWidth={2.5} />
               Profile updated successfully.
-            </p>
+            </div>
           )}
 
           <button
             type="submit"
             disabled={busy}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 bg-[#C8F135] px-6 py-4 text-xs font-black uppercase tracking-[0.2em] text-[#0A0A0A] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <Save size={16} />
+            <Save size={15} strokeWidth={2.4} />
             {busy ? "Saving..." : "Save profile"}
           </button>
         </form>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Profile
+export default Profile;

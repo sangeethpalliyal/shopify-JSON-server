@@ -10,158 +10,175 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="relative mt-16 w-full overflow-hidden border-t border-white/10 bg-slate-950 text-slate-300">
-      <div className="pointer-events-none absolute -top-28 -right-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 left-10 h-64 w-64 rounded-full bg-indigo-500/15 blur-3xl" />
-
-      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-4 border-b border-white/10 pb-10 sm:grid-cols-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/20 text-blue-400">
-              <Truck size={18} />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-white">Fast delivery</p>
-              <p className="text-xs text-slate-400">Tracked orders to your door</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/20 text-blue-400">
-              <ShieldCheck size={18} />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-white">Secure checkout</p>
-              <p className="text-xs text-slate-400">Protected account &amp; orders</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/20 text-blue-400">
-              <RotateCcw size={18} />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-white">Easy returns</p>
-              <p className="text-xs text-slate-400">Hassle-free order support</p>
-            </div>
+    <footer className="mt-16 w-full border-t border-white/15 bg-[#0A0A0A] text-white">
+      <div className="grid grid-cols-1 divide-y divide-white/15 border-b border-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="flex items-center gap-4 px-6 py-5 transition-colors hover:bg-white/[0.03] sm:px-8">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#C8F135] text-[#0A0A0A]">
+            <Truck size={18} strokeWidth={2.2} />
+          </span>
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-white">
+              Fast delivery
+            </p>
+            <p className="mt-0.5 text-xs text-neutral-400">
+              Tracked orders to your door
+            </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 py-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/30">
-                <ShoppingBag size={18} />
+        <div className="flex items-center gap-4 px-6 py-5 transition-colors hover:bg-white/[0.03] sm:px-8">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#C8F135] text-[#0A0A0A]">
+            <ShieldCheck size={18} strokeWidth={2.2} />
+          </span>
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-white">
+              Secure checkout
+            </p>
+            <p className="mt-0.5 text-xs text-neutral-400">
+              Protected account &amp; orders
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4 px-6 py-5 transition-colors hover:bg-white/[0.03] sm:px-8">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#C8F135] text-[#0A0A0A]">
+            <RotateCcw size={18} strokeWidth={2.2} />
+          </span>
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-[0.18em] text-white">
+              Easy returns
+            </p>
+            <p className="mt-0.5 text-xs text-neutral-400">
+              Hassle-free order support
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 divide-y divide-white/15 md:grid-cols-12 md:divide-x md:divide-y-0">
+        <div className="flex flex-col justify-between px-6 py-10 sm:px-8 md:col-span-5">
+          <div>
+            <Link to="/" className="group inline-flex items-center gap-3.5">
+              <span className="flex h-9 w-9 items-center justify-center bg-[#C8F135] text-[#0A0A0A] transition-transform duration-200 group-hover:-rotate-6">
+                <ShoppingBag size={18} strokeWidth={2.4} />
               </span>
-              <span>
-                ShopMart<span className="text-blue-400">.</span>
+              <span className="flex items-baseline gap-1.5">
+                <span className="text-xl font-black uppercase italic tracking-[-0.04em] text-white">
+                  ShopMart
+                </span>
+                <span className="bg-[#C8F135] px-1 py-0.5 text-[9px] font-black uppercase not-italic tracking-[0.16em] text-[#0A0A0A]">
+                  INTL
+                </span>
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-neutral-400">
               Good finds and everyday essentials brought together in one clean,
               simple storefront.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
-            <div>
-              <h3 className="text-xs font-semibold tracking-widest text-white uppercase">
-                Shop
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link
-                    to="/"
-                    className="text-slate-400 transition hover:text-white"
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/products"
-                    className="text-slate-400 transition hover:text-white"
-                  >
-                    All Products
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/cart"
-                    className="text-slate-400 transition hover:text-white"
-                  >
-                    Cart
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          <p className="mt-8 select-none text-4xl font-black uppercase italic leading-none tracking-[-0.05em] text-white/[0.06] sm:text-5xl">
+            ShopMart INTL
+          </p>
+        </div>
 
-            <div>
-              <h3 className="text-xs font-semibold tracking-widest text-white uppercase">
-                Account
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link
-                    to="/orders"
-                    className="text-slate-400 transition hover:text-white"
-                  >
-                    Orders
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/whishlist"
-                    className="text-slate-400 transition hover:text-white"
-                  >
-                    Wishlist
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/profile"
-                    className="text-slate-400 transition hover:text-white"
-                  >
-                    Profile
-                  </Link>
-                </li>
-              </ul>
-            </div>
+        <div className="grid grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:col-span-7">
+          <div className="px-6 py-10 sm:px-8">
+            <h3 className="inline-block border-b-2 border-[#C8F135] pb-1 text-[11px] font-black uppercase tracking-[0.22em] text-white">
+              Shop
+            </h3>
+            <ul className="mt-5 space-y-3 text-[11px] font-bold uppercase tracking-[0.16em]">
+              <li>
+                <Link
+                  to="/"
+                  className="text-neutral-400 transition-colors hover:text-[#C8F135]"
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/products"
+                  className="text-neutral-400 transition-colors hover:text-[#C8F135]"
+                >
+                  All Products
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/cart"
+                  className="text-neutral-400 transition-colors hover:text-[#C8F135]"
+                >
+                  Cart
+                </Link>
+              </li>
+            </ul>
+          </div>
 
+          <div className="px-6 py-10 sm:px-8">
+            <h3 className="inline-block border-b-2 border-[#C8F135] pb-1 text-[11px] font-black uppercase tracking-[0.22em] text-white">
+              Account
+            </h3>
+            <ul className="mt-5 space-y-3 text-[11px] font-bold uppercase tracking-[0.16em]">
+              <li>
+                <Link
+                  to="/orders"
+                  className="text-neutral-400 transition-colors hover:text-[#C8F135]"
+                >
+                  Orders
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/whishlist"
+                  className="text-neutral-400 transition-colors hover:text-[#C8F135]"
+                >
+                  Wishlist
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/profile"
+                  className="text-neutral-400 transition-colors hover:text-[#C8F135]"
+                >
+                  Profile
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col justify-between px-6 py-10 sm:px-8">
             <div>
-              <h3 className="text-xs font-semibold tracking-widest text-white uppercase">
+              <h3 className="inline-block border-b-2 border-[#C8F135] pb-1 text-[11px] font-black uppercase tracking-[0.22em] text-white">
                 Get Started
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-5 space-y-3 text-[11px] font-bold uppercase tracking-[0.16em]">
                 <li>
                   <Link
                     to="/login"
-                    className="text-slate-400 transition hover:text-white"
+                    className="text-neutral-400 transition-colors hover:text-[#C8F135]"
                   >
                     Login
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    to="/register"
-                    className="inline-flex items-center gap-1 font-medium text-blue-400 transition hover:text-blue-300"
-                  >
-                    Create account
-                    <ArrowUpRight size={14} />
-                  </Link>
-                </li>
               </ul>
             </div>
+
+            <Link
+              to="/register"
+              className="mt-6 inline-flex items-center justify-between bg-[#C8F135] px-4 py-3 text-[11px] font-black uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-white"
+            >
+              <span>Create account</span>
+              <ArrowUpRight size={15} strokeWidth={2.4} />
+            </Link>
           </div>
         </div>
+      </div>
 
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <span>© {new Date().getFullYear()} ShopMart. All rights reserved.</span>
-          <span className="text-slate-500">The Everyday Store</span>
-        </div>
+      <div className="flex flex-col items-start justify-between gap-2 border-t border-white/15 px-6 py-4 text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-400 sm:flex-row sm:items-center sm:px-8">
+        <span>© {new Date().getFullYear()} ShopMart. All rights reserved.</span>
+        <span className="text-[#C8F135]">The Everyday Store</span>
       </div>
     </footer>
   );
