@@ -10,7 +10,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="mt-16 w-full border-t border-white/15 bg-[#0A0A0A] text-white">
+    <footer className="mt-4 w-full border-t border-white/15 bg-[#0A0A0A] text-white">
       <div className="grid grid-cols-1 divide-y divide-white/15 border-b border-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div className="flex items-center gap-4 px-6 py-5 transition-colors hover:bg-white/[0.03] sm:px-8">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#C8F135] text-[#0A0A0A]">
