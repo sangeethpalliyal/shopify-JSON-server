@@ -87,19 +87,34 @@
       "id": "URQVy-cyF5Y"
     }
   ],
-  "orders": [],
-  "cart": [
+  "orders": [
     {
-      "title": "Minimal Backpack",
-      "description": "A lightweight everyday backpack with a padded laptop sleeve.",
-      "price": 49.5,
-      "category": "Fashion",
-      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62",
-      "productId": "p2",
       "userId": "RdZ-N9CKL_w",
-      "quantity": 1,
-      "id": "heQUSkoQIbc"
-    },
+      "customerName": "meenu",
+      "email": "meenu@gmail.com",
+      "items": [
+        {
+          "title": "Smart Watch",
+          "description": "Track your activity, notifications and daily wellness in style.",
+          "price": 119,
+          "category": "Electronics",
+          "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+          "productId": "p3",
+          "userId": "RdZ-N9CKL_w",
+          "quantity": 2,
+          "id": "MeSth4vMUQc"
+        }
+      ],
+      "total": 238,
+      "address": "manappattil",
+      "payment": "Cash on delivery",
+      "status": "Pending",
+      "createdAt": "2026-12-30T12:51:24.903Z",
+      "id": "K617Ohtha3c"
+    }
+  ],
+  "cart": [],
+  "wishlist": [
     {
       "title": "Smart Watch",
       "description": "Track your activity, notifications and daily wellness in style.",
@@ -108,10 +123,8 @@
       "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
       "productId": "p3",
       "userId": "RdZ-N9CKL_w",
-      "quantity": 1,
-      "id": "ZOU73dHJnZY"
+      "id": "J6i80JvaAE4"
     }
   ],
-  "wishlist": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

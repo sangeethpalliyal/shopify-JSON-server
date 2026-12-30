@@ -45,7 +45,7 @@ export const useCartStore = create((set,get) => ({
         ? Math.max(1,Math.floor(quantity))
         : 1;
 
-        const updated = await updateCartItem(id,{quantity:safeQuantity});
+        const updated = await api.updateCartItem(id,{quantity:safeQuantity});
         set((state) => ({
             items:state.items.map((item) => item.id === id ? updated : item)
         }))
@@ -58,11 +58,11 @@ export const useCartStore = create((set,get) => ({
         }))
     },
 
-    cleaeCart:async () => {
-        const current = get().items;
-        await Promise.all(current.map((item) => api.deleteCartItem(item.id)))
-        set({items:[]});
-    },
+    clearCart: async () => {
+    const current = get().items;
+    await Promise.all(current.map((item) => api.deleteCartItem(item.id)));
+    set({ items: [] });
+  },
 
     resetCart:() => set({items:[]}),
 

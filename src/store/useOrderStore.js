@@ -6,7 +6,7 @@ export const useOrderStore = create((set,get) => ({
     orders:[],
     loading:false,
 
-    fetchOrder: async () => {
+    fetchOrders: async () => {
         set({loading:true});
         try {
             set({orders:await api.orders(),loading:false})
@@ -17,17 +17,17 @@ export const useOrderStore = create((set,get) => ({
 
     placeOrder: async (order) => {
         const created = await api.addOrder(order);
-        await get().fetchOrder();
+        await get().fetchOrders();
         return created;
     },
 
     updateStatus: async (id,status) => {
         await api.updateOrder(id,{status});
-        await get.fetchOrder();
+        await get.fetchOrders();
     },
 
     removeOrder:async (id) => {
         await api.deleteOrder(id);
-        await get().fetchOrder();
+        await get().fetchOrders();
     }
 }))

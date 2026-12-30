@@ -8,6 +8,9 @@ import Profile from "../pages/user/Profile";
 import Products from "../pages/user/Products";
 import Wishlist from "../pages/user/Wishlist";
 import ProductDetails from "../pages/user/ProductDetails";
+import Cart from "../pages/user/Cart";
+import Checkout from "../pages/user/Checkout";
+import Orders from "../pages/user/Orders";
 
 
 export const router = createBrowserRouter([
@@ -35,6 +38,30 @@ export const router = createBrowserRouter([
             <Wishlist />
           </ProtectedRoute>
         ),
+      },
+      {
+        path:"cart",
+        element:(
+            <ProtectedRoute>
+                <Cart/>
+            </ProtectedRoute>
+        )
+      },
+      {
+        path:"checkout",
+        element:(
+            <ProtectedRoute>
+                <Checkout/>
+            </ProtectedRoute>
+        )
+      },
+      {
+        path:"orders",
+        element:(
+            <ProtectedRoute>
+                <Orders/>
+            </ProtectedRoute>
+        )
       },
     ],
   },
