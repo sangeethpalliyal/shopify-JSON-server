@@ -11,6 +11,7 @@ import ProductDetails from "../pages/user/ProductDetails";
 import Cart from "../pages/user/Cart";
 import Checkout from "../pages/user/Checkout";
 import Orders from "../pages/user/Orders";
+import NotFount from "../pages/NotFount";
 
 
 export const router = createBrowserRouter([
@@ -63,6 +64,7 @@ export const router = createBrowserRouter([
             </ProtectedRoute>
         )
       },
+      { path: "*", element: <NotFount/> },
     ],
   },
 ]);
