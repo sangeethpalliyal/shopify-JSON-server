@@ -10,20 +10,21 @@ const ProductCard = ({ product }) => {
   const has = useWishlistStore((s) => s.has(product.id));
 
   return (
-    <article className="group relative flex h-full flex-col border border-white/15 bg-[#0F0F0F] text-white transition-colors duration-200 hover:border-[#C8F135]">
-      <div className="relative overflow-hidden border-b border-white/15 bg-[#161616]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0A0A0A] text-white transition-colors duration-200 hover:border-white/40">
+      <div className="relative overflow-hidden border-b border-dashed border-white/20 bg-black">
         <Link to={`/products/${product.id}`} className="block">
           <img
             src={product.image}
             alt={product.title}
-            className="h-56 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className="h-56 w-full object-cover grayscale contrast-110 transition-all duration-500 ease-out group-hover:scale-105 group-hover:grayscale-0"
             onError={(e) => {
               e.currentTarget.src = "https://placehold.co/600x400?text=Product";
             }}
           />
         </Link>
 
-        <span className="pointer-events-none absolute top-0 left-0 bg-[#C8F135] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#0A0A0A]">
+        <span className="pointer-events-none absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.22em] text-neutral-200 backdrop-blur-md">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
           {product.category}
         </span>
 
@@ -31,32 +32,32 @@ const ProductCard = ({ product }) => {
           type="button"
           onClick={() => toggle(product)}
           title="Wishlist"
-          className={`absolute top-0 right-0 flex h-10 w-10 cursor-pointer items-center justify-center border-b border-l border-white/15 transition-colors ${
+          className={`absolute right-3.5 top-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-colors ${
             has
-              ? "bg-[#C8F135] text-[#0A0A0A]"
-              : "bg-[#0A0A0A]/85 text-neutral-300 hover:bg-white hover:text-[#0A0A0A]"
+              ? "border-[#D71921] bg-[#D71921] text-white"
+              : "border-white/20 bg-black/75 text-neutral-300 hover:border-white/50 hover:text-white"
           }`}
         >
           <Heart
-            size={16}
-            strokeWidth={2.2}
+            size={14}
+            strokeWidth={1.9}
             fill={has ? "currentColor" : "none"}
           />
         </button>
       </div>
 
       <div className="flex flex-1 flex-col justify-between">
-        <div className="p-4 sm:p-5">
+        <div className="p-5">
           <Link
             to={`/products/${product.id}`}
-            className="line-clamp-2 text-sm font-extrabold uppercase leading-snug tracking-[0.04em] text-white transition-colors group-hover:text-[#C8F135]"
+            className="line-clamp-2 text-sm font-normal leading-snug tracking-[0.01em] text-white transition-colors group-hover:text-neutral-300"
           >
             {product.title}
           </Link>
         </div>
 
-        <div className="flex items-stretch justify-between border-t border-white/15">
-          <span className="flex items-center px-4 py-3 text-lg font-black italic tracking-[-0.03em] text-white sm:px-5">
+        <div className="flex items-center justify-between gap-3 border-t border-dashed border-white/20 px-5 py-4">
+          <span className="font-mono text-base font-medium tracking-[0.04em] text-white">
             ${Number(product.price).toFixed(2)}
           </span>
 
@@ -64,9 +65,9 @@ const ProductCard = ({ product }) => {
             type="button"
             onClick={() => addItem(product)}
             title="Add to cart"
-            className="inline-flex cursor-pointer items-center gap-2 border-l border-white/15 bg-[#C8F135] px-5 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:bg-white"
+            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-white px-4 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-black transition-colors hover:bg-[#D71921] hover:text-white"
           >
-            <ShoppingCart size={14} strokeWidth={2.4} />
+            <ShoppingCart size={13} strokeWidth={2} />
             <span>Add</span>
           </button>
         </div>

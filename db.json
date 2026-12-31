@@ -2,73 +2,213 @@
   "products": [
     {
       "id": "p1",
-      "title": "Wireless Headphones",
-      "description": "Comfortable wireless headphones with rich sound and long battery life.",
-      "price": 79.99,
-      "category": "Electronics",
-      "image": "https://images.unsplash.com/photo-150"
+      "title": "Nothing Headphone (1)",
+      "description": "Over-ear headphones with Sound by KEF, 40 mm dynamic drivers, up to 42 dB real-time adaptive ANC, LDAC, and up to 80 hours of playback with ANC off.",
+      "price": 299,
+      "category": "Audio",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/c45d469722841bcffddc4bb2520582f0e6c414d8-864x864.jpg"
     },
     {
       "id": "p2",
-      "title": "Minimal Backpack",
-      "description": "A lightweight everyday backpack with a padded laptop sleeve.",
-      "price": 49.5,
-      "category": "Fashion",
-      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62"
+      "title": "Nothing Phone (3)",
+      "description": "6.67-inch flexible AMOLED 120 Hz display, Snapdragon 8s Gen 4, Glyph Matrix interface, quad 50 MP camera system, and IP68 water and dust resistance.",
+      "price": 799,
+      "category": "Phones",
+      "image": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:700,cw:1800,ch:1800,q:80,w:1800/oKCVaNktTasR8bo8mJWzjH.jpg"
     },
     {
       "id": "p3",
-      "title": "Smart Watch",
-      "description": "Track your activity, notifications and daily wellness in style.",
-      "price": 119,
-      "category": "Electronics",
-      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30"
+      "title": "CMF Watch Pro 2",
+      "description": "Aluminium alloy smartwatch with interchangeable bezel, 1.32-inch AMOLED display, multi-system GPS, 120 sports modes, and Bluetooth calling.",
+      "price": 69,
+      "category": "Watches",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/d0c4a98d2492cfb1a2fdfe6da8888fdf0151526a-4096x2304.jpg"
     },
     {
       "id": "p5",
-      "title": "Classic Sneakers",
-      "description": "Versatile everyday sneakers with a soft cushioned sole.",
-      "price": 65,
-      "category": "Fashion",
-      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+      "title": "CMF Buds 2a",
+      "description": "Lightweight earbuds with 12.4 mm bio-fibre drivers tuned by Dirac, up to 42 dB ANC, IP54 rating, and up to 35.5 hours of total playback with the case.",
+      "price": 29,
+      "category": "Audio",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/d8a475384306e3cafd59b67eb13bffc87f10bee1-396x396.jpg"
     },
     {
       "id": "p6",
-      "title": "Coffee Maker",
-      "description": "Easy-to-use coffee maker for your morning routine.",
-      "price": 59.99,
-      "category": "Home",
-      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
+      "title": "CMF Watch 3 Pro",
+      "description": "1.43-inch AMOLED smartwatch with metal frame, dual-band GPS, 131 sports modes, IP68 protection, and up to 13 days of typical battery life.",
+      "price": 99,
+      "category": "Watches",
+      "image": "https://cdn.beebom.com/content/2025/07/cmf-watch-3-pro-in-hand-design.jpg"
     },
     {
       "id": "p7",
-      "title": "Bluetooth Speaker",
-      "description": "Portable speaker with clear audio and punchy bass.",
-      "price": 42,
-      "category": "Electronics",
-      "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1"
+      "title": "CMF Speaker M",
+      "description": "Portable wireless speaker with a two-driver acoustic system built for deeper bass and sharper vocals.",
+      "price": 59,
+      "category": "Audio",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/340b8fd9b34e0315a72a19849de7f676fbb69fb1-4000x2250.webp?auto=format&fit=max&w=1080"
     },
     {
       "id": "p8",
-      "title": "Cotton T-Shirt",
-      "description": "Soft cotton crew-neck tee with a comfortable regular fit.",
-      "price": 19.99,
-      "category": "Fashion",
-      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+      "title": "Nothing Phone (3a)",
+      "description": "6.77-inch AMOLED smartphone powered by Snapdragon 7s Gen 3 with a 50 MP triple camera, Essential Space, and 5000 mAh battery.",
+      "price": 379,
+      "category": "Phones",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/becdad013a788bc6f8d8fbdc8a6314c3349409bb-1316x1645.jpg?auto=format"
+    },
+    {
+      "id": "p9",
+      "title": "CMF Phone 2 Pro",
+      "description": "Modular CMF smartphone featuring interchangeable back plates and screw-on accessory mounts in a slim everyday body.",
+      "price": 279,
+      "category": "Phones",
+      "image": "https://fdn2.gsmarena.com/vv/pics/nothing/nothing-cmf-phone-2-pro-3.jpg"
+    },
+    {
+      "id": "p10",
+      "title": "CMF Phone 1",
+      "description": "First-generation modular CMF smartphone with removable back cover, accessory point dial, and clean Nothing OS.",
+      "price": 199,
+      "category": "Phones",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNj5qtvmFoXxp2Kgi4D71yHDaWi-rDpQELwJmIItA3Hf5PwkLQEE5qkE74&s=10"
+    },
+    {
+      "id": "p11",
+      "title": "Nothing Ear",
+      "description": "11 mm ceramic dynamic drivers, up to 45 dB Smart Adaptive ANC, 40.5 hours of total playback with the case, and 10-minute fast charge for 10 hours.",
+      "price": 149,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRCYCwjJZ_9lZsFaBCjvlisQ65zaf09wLhaF-U-_l1PXVw3BvHMC35VYf0&s=10"
+    },
+    {
+      "id": "p12",
+      "title": "Nothing Ear (a)",
+      "description": "Lightweight 4.8 g earbuds with 11 mm dynamic drivers, Hi-Res LDAC audio, up to 45 dB adaptive ANC, dual connection, and up to 42.5 hours total playback.",
+      "price": 99,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk8iRURZIbxzGDDh2X4tKdNvvrEvaTZOqIi6ui-Dk83uwYwiGmb9SbFlg&s=10"
+    },
+    {
+      "id": "p13",
+      "title": "Nothing Ear (open)",
+      "description": "Open-ear wireless earphones in White built for lightweight comfort and full ambient awareness.",
+      "price": 149,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTjo1Fw9S0JHwUp7qUYt3qJX4YvOPNJtKslJxrlAnySQ&s=10"
+    },
+    {
+      "id": "p14",
+      "title": "Nothing Ear (3)",
+      "description": "Sealed in-ear wireless earbuds from Nothing's flagship audio line in White and Black finishes.",
+      "price": 159,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIpSALFN_HtpXUY9NVxfuNLOWo6FUFRArW4AcbPgDT5A&s=10"
+    },
+    {
+      "id": "p15",
+      "title": "Nothing Ear (3a)",
+      "description": "In-ear wireless earbuds with 12 mm drivers, active noise cancellation, and up to 42 hours of total playback with the charging case.",
+      "price": 119,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHqPWshU5fZ6s2RYYOBPgNnY1OBQMzpKiGe58WApy5JA&s=10"
+    },
+    {
+      "id": "p16",
+      "title": "Nothing Headphone (1) Pro",
+      "description": "Flagship over-ear wireless headphones in Black and White finishes.",
+      "price": 349,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7E71qVlsmzpoSCJLOg3yMxTax7D4bbkqePt4DF5L4BQ&s=10"
+    },
+    {
+      "id": "p17",
+      "title": "Nothing Headphone (a)",
+      "description": "Everyday over-ear wireless headphones available in Yellow, White, Black, and Pink.",
+      "price": 199,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR733gctDVwl_DpRsf3aWCi9_Oz8tEKu8jgCd2Kw7uxcg&s=10"
+    },
+    {
+      "id": "p18",
+      "title": "CMF Headphone Pro",
+      "description": "Over-ear CMF wireless headphones available in Light Grey, Light Green, and Dark Grey.",
+      "price": 129,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAB5uTfEYmmGFUOeHY7e-096PwTphrGkTRMXzEPzilTQ&s=10"
+    },
+    {
+      "id": "p19",
+      "title": "CMF Buds Pro 2",
+      "description": "11 mm + 6 mm dual drivers, LDAC Hi-Res Audio, Dirac Opteo, up to 50 dB Hybrid ANC, customizable Smart Dial case, IP55 rating, and 43 hours total playback.",
+      "price": 59,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh6w0HvjOwfbAfv9gR-xV2wiWQ58R-93nsvpwF47nR9g&s=10"
+    },
+    {
+      "id": "p20",
+      "title": "CMF Buds 2 Plus",
+      "description": "12 mm drivers, 50 dB Hybrid ANC, LDAC and Spatial Audio, 6 HD mics with Clear Voice Technology 3.0, and up to 61.5 hours total playback.",
+      "price": 49,
+      "category": "Audio",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/88c2482482c175c11eca1ca4cf90f9065d04084e-396x396.jpg"
+    },
+    {
+      "id": "p21",
+      "title": "CMF Buds 2",
+      "description": "11 mm PMI drivers with Dirac Opteo tuning, 48 dB Hybrid ANC, 6 HD mics, IP55 rating, and up to 55 hours of playback with the case.",
+      "price": 39,
+      "category": "Audio",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/ea8863f9e5130e93cce26f0ad227fda7ef69d666-396x396.jpg"
+    },
+    {
+      "id": "p22",
+      "title": "CMF Buds Neo",
+      "description": "Dual-tone entry earbuds with 12.4 mm dynamic drivers, up to 35 dB adaptive ANC, IP54 rating, dual-device pairing, and up to 52 hours total playback.",
+      "price": 24,
+      "category": "Audio",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBpU6tZOx_gOaN1d9_7aaGagOPw7c2N0htLwF9pKsxRyZ_Kg1engLHUCQ&s=10"
+    },
+    {
+      "id": "p23",
+      "title": "CMF Speaker S",
+      "description": "Compact portable wireless speaker offered in Turquoise, Dark Grey, White, and Orange.",
+      "price": 39,
+      "category": "Audio",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/1f7920136901fde3bf3d6b8bb855e856a7d9926a-4000x2250.webp?auto=format&fit=max&w=1080"
+    },
+    {
+      "id": "p24",
+      "title": "CMF Power 100W GaN",
+      "description": "Compact 3-port GaN fast charger (2 USB-C, 1 USB-A) delivering up to 100 W max output with an included 5A USB-C to USB-C cable.",
+      "price": 49,
+      "category": "Accessories",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/db3c231f5f7a71eef4722282b887002f56d1dcab-396x396.jpg"
+    },
+    {
+      "id": "p25",
+      "title": "CMF Power 65W GaN",
+      "description": "3-port 65 W GaN wall charger (2 USB-C, 1 USB-A) with intelligent power distribution for phones, tablets, earbuds, and laptops.",
+      "price": 39,
+      "category": "Accessories",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnd1iZJvZaXJkB7pEb4LBYbNcfF2SzswGjDH_bpLIe9a1rpF1QtQ16H4A&s=10"
     }
   ],
   "categories": [
     {
       "id": "c1",
-      "name": "Electronics"
+      "name": "Phones"
     },
     {
       "id": "c2",
-      "name": "Fashion"
+      "name": "Watches"
     },
     {
       "id": "c3",
-      "name": "Home"
+      "name": "Audio"
+    },
+    {
+      "id": "c45d469722841bcffddc4bb2520582f0e6c414d8",
+      "name": "Accessories"
     }
   ],
   "users": [
@@ -111,20 +251,103 @@
       "status": "Pending",
       "createdAt": "2026-12-30T12:51:24.903Z",
       "id": "K617Ohtha3c"
+    },
+    {
+      "userId": "RdZ-N9CKL_w",
+      "customerName": "meenu",
+      "email": "meenu@gmail.com",
+      "items": [
+        {
+          "title": "CMF Buds 2a",
+          "description": "Lightweight earbuds with 12.4 mm bio-fibre drivers tuned by Dirac, up to 42 dB ANC, IP54 rating, and up to 35.5 hours of total playback with the case.",
+          "price": 29,
+          "category": "Audio",
+          "image": "https://cdn.sanity.io/images/gtd4w1cq/production/d8a475384306e3cafd59b67eb13bffc87f10bee1-396x396.jpg",
+          "productId": "p5",
+          "userId": "RdZ-N9CKL_w",
+          "quantity": 2,
+          "id": "Gp8Kdjo-cus"
+        }
+      ],
+      "total": 58,
+      "address": "manappattil",
+      "payment": "Cash on delivery",
+      "status": "Pending",
+      "createdAt": "2026-12-30T15:48:48.498Z",
+      "id": "PDI-sxkwYZE"
+    },
+    {
+      "userId": "URQVy-cyF5Y",
+      "customerName": "sangeeth",
+      "email": "san@gmail.com",
+      "items": [
+        {
+          "title": "Nothing Headphone (a)",
+          "description": "Everyday over-ear wireless headphones available in Yellow, White, Black, and Pink.",
+          "price": 199,
+          "category": "Audio",
+          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR733gctDVwl_DpRsf3aWCi9_Oz8tEKu8jgCd2Kw7uxcg&s=10",
+          "productId": "p17",
+          "userId": "URQVy-cyF5Y",
+          "quantity": 1,
+          "id": "hthP5mBZ67Y"
+        }
+      ],
+      "total": 199,
+      "address": "manappally",
+      "payment": "Cash on delivery",
+      "status": "Pending",
+      "createdAt": "2026-12-30T17:36:18.562Z",
+      "id": "qXzCz5KiB34"
+    },
+    {
+      "userId": "URQVy-cyF5Y",
+      "customerName": "sangeeth",
+      "email": "san@gmail.com",
+      "items": [
+        {
+          "title": "Nothing Phone (3)",
+          "description": "6.67-inch flexible AMOLED 120 Hz display, Snapdragon 8s Gen 4, Glyph Matrix interface, quad 50 MP camera system, and IP68 water and dust resistance.",
+          "price": 799,
+          "category": "Phones",
+          "image": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:700,cw:1800,ch:1800,q:80,w:1800/oKCVaNktTasR8bo8mJWzjH.jpg",
+          "productId": "p2",
+          "userId": "URQVy-cyF5Y",
+          "quantity": 1,
+          "id": "7snGMffP6c8"
+        },
+        {
+          "title": "CMF Speaker M",
+          "description": "Portable wireless speaker with a two-driver acoustic system built for deeper bass and sharper vocals.",
+          "price": 59,
+          "category": "Audio",
+          "image": "https://cdn.sanity.io/images/gtd4w1cq/production/340b8fd9b34e0315a72a19849de7f676fbb69fb1-4000x2250.webp?auto=format&fit=max&w=1080",
+          "productId": "p7",
+          "userId": "URQVy-cyF5Y",
+          "quantity": 1,
+          "id": "A9f-YdZcXJ4"
+        },
+        {
+          "title": "Nothing Ear",
+          "description": "11 mm ceramic dynamic drivers, up to 45 dB Smart Adaptive ANC, 40.5 hours of total playback with the case, and 10-minute fast charge for 10 hours.",
+          "price": 149,
+          "category": "Audio",
+          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRCYCwjJZ_9lZsFaBCjvlisQ65zaf09wLhaF-U-_l1PXVw3BvHMC35VYf0&s=10",
+          "productId": "p11",
+          "userId": "URQVy-cyF5Y",
+          "quantity": 1,
+          "id": "ziiw8WqTsaQ"
+        }
+      ],
+      "total": 1007,
+      "address": "pulikkattil",
+      "payment": "Cash on delivery",
+      "status": "Pending",
+      "createdAt": "2026-12-30T17:37:08.143Z",
+      "id": "thcyExnDa4U"
     }
   ],
   "cart": [],
-  "wishlist": [
-    {
-      "title": "Smart Watch",
-      "description": "Track your activity, notifications and daily wellness in style.",
-      "price": 119,
-      "category": "Electronics",
-      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
-      "productId": "p3",
-      "userId": "RdZ-N9CKL_w",
-      "id": "J6i80JvaAE4"
-    }
-  ],
+  "wishlist": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

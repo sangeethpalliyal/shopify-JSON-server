@@ -12,37 +12,60 @@ const Home = () => {
   }, [fetchProducts]);
 
   return (
-    <div className="min-h-screen w-full bg-[#0A0A0A] text-white">
-      <section className="w-full border-b border-white/15 bg-[#0F0F0F]">
-        <div className="mx-auto max-w-7xl border-x border-white/15">
-          <div className="grid grid-cols-1 divide-y divide-white/15 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-            <div className="px-6 py-14 sm:px-10 sm:py-20 lg:col-span-8">
-              <span className="inline-flex items-center gap-2 bg-[#C8F135] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#0A0A0A]">
-                The Everyday Store
-              </span>
+    <div className="min-h-screen w-full bg-black text-white">
+      <section className="w-full border-b border-dashed border-white/20 bg-black">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#0A0A0A] p-8 sm:p-12 lg:col-span-8">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
+                  nStore // Hardware Drop
+                </span>
 
-              <h1 className="mt-6 text-5xl font-black uppercase italic leading-[0.95] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl">
-                Good finds.{" "}
-                <span className="text-[#C8F135]">Great prices.</span>
-              </h1>
+                <h1 className="mt-8 text-5xl font-light leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
+                  Pure tech.{" "}
+                  <span className="font-mono text-neutral-500">
+                    Zero noise.
+                  </span>
+                </h1>
 
-              <p className="mt-6 max-w-lg text-sm font-medium leading-relaxed text-neutral-400 sm:text-base">
-                Discover useful things for your everyday life, all in one place.
-              </p>
+                <p className="mt-6 max-w-lg font-mono text-xs leading-relaxed tracking-[0.04em] text-neutral-400 sm:text-sm">
+                  Transparent design, Glyph-ready phones, and precision audio
+                  gear engineered for everyday clarity.
+                </p>
+              </div>
+
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/products"
+                  className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-black transition-colors hover:bg-[#D71921] hover:text-white"
+                >
+                  <span>Explore devices</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <span className="rounded-full border border-dashed border-white/20 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+                  Series (03) // Ready
+                </span>
+              </div>
             </div>
 
-            <div className="flex flex-col justify-between bg-[#0A0A0A] lg:col-span-4">
-              <div className="relative min-h-64 flex-1 overflow-hidden bg-[#161616]">
+            <div className="flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-[#0A0A0A] lg:col-span-4">
+              <div className="relative min-h-64 flex-1 overflow-hidden bg-black">
                 <img
-                  src="https://images.unsplash.com/photo-1599955050928-c15ca465b8e6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                  src="https://cdn.sanity.io/images/gtd4w1cq/production/2c793619b1047c53463a8e221e942cdac5a56f70-4000x4000.webp?auto=format"
                   alt="Black wireless headphones on dark surface"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover grayscale contrast-125 transition-transform duration-500 hover:scale-105"
                 />
+                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.22em] text-neutral-200 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
+                  Audio // 01
+                </span>
               </div>
 
               <Link
                 to="/products"
-                className="flex items-center justify-between border-t border-white/15 bg-[#C8F135] px-6 py-5 text-xs font-black uppercase tracking-[0.2em] text-[#0A0A0A] transition-colors hover:bg-white sm:px-8"
+                className="flex items-center justify-between border-t border-dashed border-white/20 bg-[#0A0A0A] px-6 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-white hover:text-black"
               >
                 <span>Shop collection</span>
                 <span aria-hidden="true" className="text-base leading-none">
@@ -52,36 +75,40 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-white/15 border-t border-white/15 bg-[#0A0A0A] text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-400 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <div className="px-6 py-4 sm:px-8">
-              {products.length > 0
-                ? `${products.length} curated items in stock`
-                : "Fresh picks updated regularly"}
+          <div className="mt-6 grid grid-cols-1 divide-y divide-dashed divide-white/20 rounded-2xl border border-dashed border-white/20 bg-[#0A0A0A] font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="flex items-center gap-2.5 px-6 py-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
+              <span>
+                {products.length > 0
+                  ? `${products.length} devices in stock`
+                  : "Hardware drops updated weekly"}
+              </span>
             </div>
-            <div className="px-6 py-4 sm:px-8">
-              Everyday utility &amp; lasting value
+            <div className="px-6 py-4">
+              Phones, audio &amp; modular accessories
             </div>
-            <div className="px-6 py-4 sm:px-8">
-              Simple browsing &amp; fast checkout
+            <div className="px-6 py-4">
+              Minimal checkout &amp; tracked dispatch
             </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-5">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-dashed border-white/20 pb-6">
           <div>
-            <p className="inline-block bg-[#C8F135] px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#0A0A0A]">
-              Handpicked edit
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
+              Index // 04
             </p>
-            <h2 className="mt-3 text-3xl font-black uppercase italic leading-none tracking-[-0.04em] text-white sm:text-4xl">
-              Featured products
+            <h2 className="mt-4 text-3xl font-light leading-none tracking-[-0.03em] text-white sm:text-4xl">
+              Featured hardware
             </h2>
           </div>
 
           <Link
             to="/products"
-            className="inline-flex items-center gap-2 border border-white/15 bg-[#0F0F0F] px-5 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white transition-colors hover:border-[#C8F135] hover:bg-[#C8F135] hover:text-[#0A0A0A]"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition-colors hover:border-white hover:bg-white hover:text-black"
           >
             <span>View all</span>
             <span aria-hidden="true">→</span>

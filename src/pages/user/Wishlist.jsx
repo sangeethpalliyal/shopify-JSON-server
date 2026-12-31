@@ -14,21 +14,22 @@ const Wishlist = () => {
   }, [fetchWishlist]);
 
   return (
-    <section className="min-h-[calc(100vh-4rem)] w-full bg-[#0A0A0A] text-white">
-      <div className="w-full border-b border-white/15">
-        <div className="flex flex-col gap-5 px-6 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+    <section className="min-h-[calc(100vh-4rem)] w-full bg-black text-white">
+      <div className="w-full border-b border-dashed border-white/20">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-6">
           <div>
-            <div className="inline-flex items-center gap-2 bg-[#C8F135] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#0A0A0A]">
-              <Heart size={12} strokeWidth={2.5} className="fill-[#0A0A0A]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
+              <Heart size={11} strokeWidth={1.8} className="fill-[#D71921] text-[#D71921]" />
               Saved Picks
             </div>
 
-            <div className="mt-4 flex flex-wrap items-baseline gap-4">
-              <h1 className="text-4xl font-black uppercase italic leading-none tracking-[-0.04em] text-white sm:text-5xl">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <h1 className="text-4xl font-light leading-none tracking-[-0.03em] text-white sm:text-5xl">
                 My wishlist
               </h1>
               {items.length > 0 && (
-                <span className="border border-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8F135]">
+                <span className="rounded-full border border-dashed border-white/20 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
                   {items.length} {items.length === 1 ? "item" : "items"}
                 </span>
               )}
@@ -37,17 +38,17 @@ const Wishlist = () => {
 
           <Link
             to="/products"
-            className="inline-flex w-fit items-center gap-2 border border-white/15 bg-[#0F0F0F] px-5 py-3 text-[11px] font-black uppercase tracking-[0.18em] text-white transition-colors hover:border-[#C8F135] hover:bg-[#C8F135] hover:text-[#0A0A0A]"
+            className="inline-flex h-10 w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-5 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-200 transition-colors hover:border-white hover:bg-white hover:text-black"
           >
             Continue shopping
-            <ArrowRight size={14} strokeWidth={2.4} />
+            <ArrowRight size={13} strokeWidth={1.9} />
           </Link>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         {!items.length ? (
-          <div className="py-12">
+          <div className="rounded-3xl border border-dashed border-white/20 bg-[#0A0A0A] px-6 py-12">
             <EmptyState
               title="Wishlist is empty"
               message="Tap the heart on a product to save it here."

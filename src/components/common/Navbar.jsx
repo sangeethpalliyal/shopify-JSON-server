@@ -12,10 +12,10 @@ import { useWishlistStore } from "../../store/useWishlistStore";
 import { useEffect } from "react";
 
 const naveClass = ({ isActive }) =>
-  `relative px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] transition-all duration-200 ${
+  `relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] transition-all duration-200 ${
     isActive
-      ? "bg-[#C8F135] text-[#0A0A0A]"
-      : "text-neutral-300 hover:bg-white/10 hover:text-white"
+      ? "bg-white text-black"
+      : "text-neutral-400 hover:bg-white/10 hover:text-white"
   }`;
 
 const Navbar = () => {
@@ -27,6 +27,7 @@ const Navbar = () => {
   const resetCart = useCartStore((state) => state.resetCart);
   const fetchWishlist = useWishlistStore((state) => state.fetchWishlist);
   const resetWishlist = useWishlistStore((state) => state.resetWishlist);
+
   const count = useCartStore((state) =>
     state.items.reduce((p, c) => p + c.quantity, 0),
   );
@@ -42,57 +43,64 @@ const Navbar = () => {
   }, [user?.id, fetchCart, resetCart, fetchWishlist, resetWishlist]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/15 bg-[#0A0A0A] text-white">
-      <div className="flex h-16 w-full items-stretch justify-between">
-        <Link
-          to="/"
-          className="group flex items-center gap-3.5 border-r border-white/15 px-5 sm:px-7"
-        >
-          <span className="relative flex h-9 w-9 items-center justify-center bg-[#C8F135] text-[#0A0A0A] transition-transform duration-200 group-hover:-rotate-6">
-            <ShoppingBag size={18} strokeWidth={2.4} />
+    <header className="sticky top-0 z-30 border-b border-dashed border-white/20 bg-black/85 text-white backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link to="/" className="group flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="grid grid-cols-3 gap-[3px] rounded-full border border-white/20 bg-neutral-950 p-2 transition-colors duration-200 group-hover:border-white/50"
+          >
+            <span className="h-1 w-1 rounded-full bg-white" />
+            <span className="h-1 w-1 rounded-full bg-white/30" />
+            <span className="h-1 w-1 rounded-full bg-[#D71921]" />
+            <span className="h-1 w-1 rounded-full bg-white/30" />
+            <span className="h-1 w-1 rounded-full bg-white" />
+            <span className="h-1 w-1 rounded-full bg-white/30" />
+            <span className="h-1 w-1 rounded-full bg-white" />
+            <span className="h-1 w-1 rounded-full bg-white/30" />
+            <span className="h-1 w-1 rounded-full bg-white" />
           </span>
-          <span className="flex items-baseline gap-1.5">
-            <span className="text-xl font-black uppercase italic tracking-[-0.04em] text-white">
-              Shopify
+
+          <span className="flex items-center gap-2 font-mono">
+            <span className="text-lg font-medium tracking-[0.14em] text-white">
+              nStore
             </span>
-            <span className="bg-[#C8F135] px-1 py-0.5 text-[9px] font-black uppercase not-italic tracking-[0.16em] text-[#0A0A0A]">
-              INTL
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.22em] text-neutral-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
+              OS
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center md:flex">
-          <div className="flex h-full items-center divide-x divide-white/10 border-x border-white/15">
-            <NavLink to="/" className={naveClass}>
-              Home
-            </NavLink>
-            <NavLink to="/products" className={naveClass}>
-              Products
-            </NavLink>
-            {user && user.role === "user" && (
-              <>
-                <NavLink to="/orders" className={naveClass}>
-                  Orders
-                </NavLink>
-                <NavLink to="/wishlist" className={naveClass}>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Heart size={13} strokeWidth={2.2} />
-                    Wishlist
-                  </span>
-                </NavLink>
-              </>
-            )}
-          </div>
+        <nav className="hidden items-center gap-1 rounded-full border border-white/15 bg-white/[0.03] p-1 md:flex">
+          <NavLink to="/" className={naveClass}>
+            Home
+          </NavLink>
+          <NavLink to="/products" className={naveClass}>
+            Products
+          </NavLink>
+          {user && user.role === "user" && (
+            <>
+              <NavLink to="/orders" className={naveClass}>
+                Orders
+              </NavLink>
+              <NavLink to="/wishlist" className={naveClass}>
+                <Heart size={12} strokeWidth={1.8} />
+                Wishlist
+              </NavLink>
+            </>
+          )}
         </nav>
 
-        <div className="flex items-stretch divide-x divide-white/15 border-l border-white/15">
+        <div className="flex items-center gap-2 font-mono">
           <Link
             to="/cart"
-            className="relative flex items-center justify-center gap-2 px-5 text-white transition-colors hover:bg-white/10 active:bg-white/15"
+            aria-label="Cart"
+            className="relative flex h-9 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3.5 text-white transition-colors hover:border-white/40 hover:bg-white/10"
           >
-            <ShoppingBag size={18} strokeWidth={2} />
+            <ShoppingBag size={15} strokeWidth={1.75} />
             {count > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center bg-[#C8F135] px-1.5 text-[11px] font-black text-[#0A0A0A]">
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D71921] px-1 text-[10px] font-semibold text-white">
                 {count}
               </span>
             )}
@@ -100,11 +108,11 @@ const Navbar = () => {
 
           {user?.role === "admin" && (
             <Link
-              className="flex items-center justify-center px-5 text-white transition-colors hover:bg-white/10"
               to="/admin"
               title="Admin Dashboard"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-neutral-300 transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white"
             >
-              <LayoutDashboard size={18} strokeWidth={2} />
+              <LayoutDashboard size={15} strokeWidth={1.75} />
             </Link>
           )}
 
@@ -112,10 +120,10 @@ const Navbar = () => {
             <>
               <Link
                 to="/profile"
-                className="hidden items-center gap-2.5 px-5 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/10 sm:flex"
+                className="hidden h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] pl-1.5 pr-3.5 text-[11px] uppercase tracking-[0.16em] text-neutral-200 transition-colors hover:border-white/40 hover:bg-white/10 sm:flex"
               >
-                <span className="flex h-6 w-6 items-center justify-center bg-[#C8F135] text-[#0A0A0A]">
-                  <User size={13} strokeWidth={2.4} />
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-black">
+                  <User size={12} strokeWidth={2} />
                 </span>
                 <span className="max-w-28 truncate">{user.name}</span>
               </Link>
@@ -128,22 +136,22 @@ const Navbar = () => {
                   navigate("/");
                 }}
                 title="Logout"
-                className="flex cursor-pointer items-center justify-center px-5 text-neutral-300 transition-colors hover:bg-red-600 hover:text-white"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-neutral-400 transition-colors hover:border-[#D71921] hover:bg-[#D71921] hover:text-white"
               >
-                <LogOut size={17} strokeWidth={2} />
+                <LogOut size={15} strokeWidth={1.75} />
               </button>
             </>
           ) : (
             <>
               <Link
                 to="/login"
-                className="flex items-center px-5 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-200 transition-colors hover:bg-white/10 hover:text-white"
+                className="flex h-9 items-center rounded-full border border-white/15 px-4 text-[11px] uppercase tracking-[0.2em] text-neutral-300 transition-colors hover:border-white/40 hover:text-white"
               >
                 Login
               </Link>
               <Link
                 to="/register"
-                className="flex items-center bg-[#C8F135] px-6 text-[11px] font-black uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:bg-white"
+                className="flex h-9 items-center rounded-full bg-white px-4 text-[11px] font-medium uppercase tracking-[0.2em] text-black transition-colors hover:bg-[#D71921] hover:text-white"
               >
                 Register
               </Link>

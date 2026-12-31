@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useAuthStore } from "../../store/useAuthStore";
 import { Link, useNavigate } from "react-router-dom";
+import { ChevronDown, Check } from "lucide-react";
 
 const Login = () => {
   const login = useAuthStore((state) => state.login);
@@ -10,6 +11,15 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [accountType, setAccountType] = useState("user");
   const [error, setError] = useState("");
+  const [roleOpen, setRoleOpen] = useState(false);
+
+  const accountOptions = [
+    { value: "user", label: "Customer" },
+    { value: "admin", label: "Admin" },
+  ];
+
+  const activeAccountLabel =
+    accountOptions.find((o) => o.value === accountType)?.label || "Customer";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,16 +33,21 @@ const Login = () => {
   };
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-[#0A0A0A] px-4 py-12 text-white">
-      <div className="w-full max-w-md border border-white/15 bg-[#0F0F0F]">
-        <div className="border-b border-white/15 p-6 sm:p-8">
+    <section
+      className="flex min-h-screen items-center justify-center bg-black px-4 py-12 text-white"
+      onClick={() => {
+        if (roleOpen) setRoleOpen(false);
+      }}
+    >
+      <div className="w-full max-w-md rounded-3xl border border-white/15 bg-[#0A0A0A]">
+        <div className="border-b border-dashed border-white/20 p-6 sm:p-8">
           <div className="flex items-center justify-between">
-            <div className="flex h-11 w-11 items-center justify-center bg-[#C8F135] text-[#0A0A0A]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black text-white">
               <svg
                 className="h-5 w-5"
                 fill="none"
                 viewBox="0 0 24 24"
-                strokeWidth={2.2}
+                strokeWidth={1.75}
                 stroke="currentColor"
               >
                 <path
@@ -42,46 +57,91 @@ const Login = () => {
                 />
               </svg>
             </div>
-            <span className="border border-white/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#C8F135]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D71921]" />
               Access
             </span>
           </div>
 
-          <h1 className="mt-5 text-4xl font-black uppercase italic leading-none tracking-[-0.04em] text-white">
+          <h1 className="mt-6 text-4xl font-light leading-none tracking-[-0.03em] text-white">
             Login
           </h1>
-          <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
+          <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400">
             Login and continue your shopping
           </p>
         </div>
 
-        <form className="divide-y divide-white/15" onSubmit={handleSubmit}>
-          <div className="p-6 sm:px-8">
-            <label className="block">
-              <span className="mb-2.5 block text-[11px] font-black uppercase tracking-[0.2em] text-neutral-300">
-                Account Type
-              </span>
-              <select
-                className="w-full border border-white/15 bg-[#0A0A0A] px-4 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white outline-none transition-colors focus:border-[#C8F135]"
-                value={accountType}
-                onChange={(e) => setAccountType(e.target.value)}
+        <form
+          className="divide-y divide-dashed divide-white/20"
+          onSubmit={handleSubmit}
+        >
+          <div
+            className="p-6 sm:px-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="mb-2.5 block font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
+              Account Type
+            </span>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setRoleOpen((prev) => !prev)}
+                className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-200 outline-none transition-colors hover:border-white/40"
               >
-                <option value="user">Customer</option>
-                <option value="admin">Admin</option>
-              </select>
-            </label>
+                <span className="truncate">{activeAccountLabel}</span>
+                <ChevronDown
+                  size={14}
+                  strokeWidth={1.9}
+                  className={`shrink-0 text-neutral-400 transition-transform duration-200 ${
+                    roleOpen ? "rotate-180 text-[#D71921]" : ""
+                  }`}
+                />
+              </button>
+
+              {roleOpen && (
+                <div className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border border-white/20 bg-[#0A0A0A]/95 p-1.5 shadow-2xl backdrop-blur-md">
+                  {accountOptions.map((opt) => {
+                    const selected = accountType === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => {
+                          setAccountType(opt.value);
+                          setRoleOpen(false);
+                        }}
+                        className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                          selected
+                            ? "bg-white text-black"
+                            : "text-neutral-300 hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        <span className="truncate">{opt.label}</span>
+                        {selected && (
+                          <Check
+                            size={12}
+                            strokeWidth={2.4}
+                            className="shrink-0 text-[#D71921]"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="p-6 sm:px-8">
             <label className="block">
-              <span className="mb-2.5 block text-[11px] font-black uppercase tracking-[0.2em] text-neutral-300">
+              <span className="mb-2.5 block font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
                 Email
               </span>
               <input
                 type="email"
                 required
                 placeholder="you@example.com"
-                className="w-full border border-white/15 bg-[#0A0A0A] px-4 py-3.5 text-sm font-medium text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-[#C8F135]"
+                className="w-full rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-mono text-xs text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-white/50"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -90,7 +150,7 @@ const Login = () => {
 
           <div className="p-6 sm:px-8">
             <label className="block">
-              <span className="mb-2.5 block text-[11px] font-black uppercase tracking-[0.2em] text-neutral-300">
+              <span className="mb-2.5 block font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
                 Password
               </span>
               <input
@@ -98,7 +158,7 @@ const Login = () => {
                 minLength="4"
                 required
                 placeholder="Minimum 4 characters"
-                className="w-full border border-white/15 bg-[#0A0A0A] px-4 py-3.5 text-sm font-medium text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-[#C8F135]"
+                className="w-full rounded-2xl border border-white/15 bg-black px-4 py-3.5 font-mono text-xs text-white placeholder:text-neutral-500 outline-none transition-colors focus:border-white/50"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -106,23 +166,25 @@ const Login = () => {
           </div>
 
           {error && (
-            <div className="bg-red-950/50 px-6 py-4 text-xs font-bold uppercase tracking-[0.12em] text-red-300 sm:px-8">
+            <div className="bg-[#D71921]/10 px-6 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#ff6b70] sm:px-8">
               {error}
             </div>
           )}
 
-          <button
-            className="w-full cursor-pointer bg-[#C8F135] px-6 py-4 text-xs font-black uppercase tracking-[0.2em] text-[#0A0A0A] transition-colors hover:bg-white"
-            type="submit"
-          >
-            Login
-          </button>
+          <div className="p-6 sm:px-8">
+            <button
+              className="h-11 w-full cursor-pointer rounded-full bg-white px-6 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-black transition-colors hover:bg-[#D71921] hover:text-white"
+              type="submit"
+            >
+              Login
+            </button>
+          </div>
 
-          <p className="px-6 py-4 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-400 sm:px-8">
+          <p className="px-6 py-5 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400 sm:px-8">
             I don't have any account!{" "}
             <Link
               to="/register"
-              className="text-[#C8F135] underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="text-white underline decoration-[#D71921] underline-offset-4 transition-colors hover:text-[#D71921]"
             >
               Register
             </Link>
