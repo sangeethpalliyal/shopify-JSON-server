@@ -12,7 +12,7 @@ import Cart from "../pages/user/Cart";
 import Checkout from "../pages/user/Checkout";
 import Orders from "../pages/user/Orders";
 import NotFount from "../pages/NotFount";
-
+import AdminDashboard from "../pages/admin/AdminDashboard";
 
 export const router = createBrowserRouter([
   {
@@ -41,30 +41,38 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path:"cart",
-        element:(
-            <ProtectedRoute>
-                <Cart/>
-            </ProtectedRoute>
-        )
+        path: "cart",
+        element: (
+          <ProtectedRoute>
+            <Cart />
+          </ProtectedRoute>
+        ),
       },
       {
-        path:"checkout",
-        element:(
-            <ProtectedRoute>
-                <Checkout/>
-            </ProtectedRoute>
-        )
+        path: "checkout",
+        element: (
+          <ProtectedRoute>
+            <Checkout />
+          </ProtectedRoute>
+        ),
       },
       {
-        path:"orders",
-        element:(
-            <ProtectedRoute>
-                <Orders/>
-            </ProtectedRoute>
-        )
+        path: "orders",
+        element: (
+          <ProtectedRoute>
+            <Orders />
+          </ProtectedRoute>
+        ),
       },
-      { path: "*", element: <NotFount/> },
+      { path: "*", element: <NotFount /> },
+      {
+        path: "admin",
+        element: (
+          <ProtectedRoute role="admin">
+            <AdminDashboard />
+          </ProtectedRoute>
+        ),
+      },
     ],
   },
 ]);

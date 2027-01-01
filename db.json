@@ -225,6 +225,13 @@
       "password": "san123",
       "role": "user",
       "id": "URQVy-cyF5Y"
+    },
+    {
+      "name": "samalex",
+      "email": "sam@gmail.com",
+      "password": "sam123",
+      "role": "admin",
+      "id": "lxZ5xqxHjWU"
     }
   ],
   "orders": [
