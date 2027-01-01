@@ -23,7 +23,7 @@ export const useOrderStore = create((set,get) => ({
 
     updateStatus: async (id,status) => {
         await api.updateOrder(id,{status});
-        await get.fetchOrders();
+        await get().fetchOrders();
     },
 
     removeOrder:async (id) => {

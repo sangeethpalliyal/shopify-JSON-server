@@ -32,7 +32,7 @@ const AdminDashboard = () => {
   const activeOrders = orders.filter((o) => o.status !== "Cancelled");
   const revenue = activeOrders.reduce((s, o) => s + Number(o.total), 0);
   const latestOrders = [...orders].slice(0, 5);
-//https://meet.google.com/uix-tpef-vyn
+
   const ledger = [
     {
       code: "SYS // 01",

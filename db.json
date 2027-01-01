@@ -191,6 +191,22 @@
       "price": 39,
       "category": "Accessories",
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnd1iZJvZaXJkB7pEb4LBYbNcfF2SzswGjDH_bpLIe9a1rpF1QtQ16H4A&s=10"
+    },
+    {
+      "title": "Nothing (4c)",
+      "description": "Handle everything with the MediaTek Dimensity 6300 processor. Built for how you actually use your phone, it makes multitasking, daily tasks and app switching easier than ever.",
+      "price": 799,
+      "category": "Phones",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/f2e9718b4f28b53bc43a90ef42dd2db14c5e07a5-2000x2000.webp?auto=format&fit=max&w=1080",
+      "id": "lsJhOQAHf5Y"
+    },
+    {
+      "title": "Nothing (4b)",
+      "description": "50 MP main camera + 4K video\nNothing OS w/ Essential AI tools\nOur longest-lasting battery",
+      "price": 699,
+      "category": "Phones",
+      "image": "https://cdn.sanity.io/images/gtd4w1cq/production/96b50b2e601b1dd42aa532acacd96ae1ef2041f5-2000x2000.webp?auto=format",
+      "id": "pD-7g1LJxSg"
     }
   ],
   "categories": [
@@ -235,30 +251,6 @@
     }
   ],
   "orders": [
-    {
-      "userId": "RdZ-N9CKL_w",
-      "customerName": "meenu",
-      "email": "meenu@gmail.com",
-      "items": [
-        {
-          "title": "Smart Watch",
-          "description": "Track your activity, notifications and daily wellness in style.",
-          "price": 119,
-          "category": "Electronics",
-          "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
-          "productId": "p3",
-          "userId": "RdZ-N9CKL_w",
-          "quantity": 2,
-          "id": "MeSth4vMUQc"
-        }
-      ],
-      "total": 238,
-      "address": "manappattil",
-      "payment": "Cash on delivery",
-      "status": "Pending",
-      "createdAt": "2026-12-30T12:51:24.903Z",
-      "id": "K617Ohtha3c"
-    },
     {
       "userId": "RdZ-N9CKL_w",
       "customerName": "meenu",
@@ -373,7 +365,7 @@
       "total": 298,
       "address": "aththanikkal",
       "payment": "Demo online payment",
-      "status": "Pending",
+      "status": "Processing",
       "createdAt": "2026-12-31T05:50:51.167Z",
       "id": "xdZoUoRTxbM"
     },
@@ -397,7 +389,7 @@
       "total": 799,
       "address": "madampally",
       "payment": "Demo online payment",
-      "status": "Pending",
+      "status": "Delivered",
       "createdAt": "2026-12-31T06:36:19.178Z",
       "id": "qdEef3pGl9M"
     }

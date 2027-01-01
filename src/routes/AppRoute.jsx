@@ -13,6 +13,9 @@ import Checkout from "../pages/user/Checkout";
 import Orders from "../pages/user/Orders";
 import NotFount from "../pages/NotFount";
 import AdminDashboard from "../pages/admin/AdminDashboard";
+import AdminProducts from "../pages/admin/AdminProducts";
+import AdminOrders from "../pages/admin/AdminOrders";
+import AdminCategories from "../pages/admin/AdminCategories";
 
 export const router = createBrowserRouter([
   {
@@ -73,6 +76,30 @@ export const router = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
+      {
+        path:"admin/products",
+        element:(
+          <ProtectedRoute>
+            <AdminProducts/>
+          </ProtectedRoute>
+        )
+      },
+      {
+        path:"admin/orders",
+        element:(
+          <ProtectedRoute>
+            <AdminOrders/>
+          </ProtectedRoute>
+        )
+      },
+      {
+        path:"admin/categories",
+        element:(
+          <ProtectedRoute>
+            <AdminCategories/>
+          </ProtectedRoute>
+        )
+      }
     ],
   },
 ]);
