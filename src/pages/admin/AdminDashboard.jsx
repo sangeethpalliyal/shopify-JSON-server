@@ -14,6 +14,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+const getOrderTime = (value) => {
+  const time = new Date(value).getTime();
+  return Number.isNaN(time) ? 0 : time;
+};
+
 const AdminDashboard = () => {
   const products = useProductStore((state) => state.products);
   const fetchProducts = useProductStore((state) => state.fetchProducts);
@@ -31,7 +36,9 @@ const AdminDashboard = () => {
   const cancelledCount = orders.filter((o) => o.status === "Cancelled").length;
   const activeOrders = orders.filter((o) => o.status !== "Cancelled");
   const revenue = activeOrders.reduce((s, o) => s + Number(o.total), 0);
-  const latestOrders = [...orders].slice(0, 5);
+  const latestOrders = [...orders]
+    .sort((a, b) => getOrderTime(b.createdAt) - getOrderTime(a.createdAt))
+    .slice(0, 5);
 
   const ledger = [
     {

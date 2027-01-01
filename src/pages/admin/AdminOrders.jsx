@@ -64,6 +64,11 @@ const defaultStatusStyle = {
   check: "text-white",
 };
 
+const getOrderTime = (value) => {
+  const time = new Date(value).getTime();
+  return Number.isNaN(time) ? 0 : time;
+};
+
 const AdminOrders = () => {
   const orders = useOrderStore((state) => state.orders);
   const fetchOrders = useOrderStore((state) => state.fetchOrders);
@@ -77,6 +82,9 @@ const AdminOrders = () => {
     fetchOrders();
   }, [fetchOrders]);
 
+  const sortedOrders = [...orders].sort(
+    (a, b) => getOrderTime(b.createdAt) - getOrderTime(a.createdAt)
+  );
   const pendingCount = orders.filter((o) => o.status === "Pending").length;
 
   return (
@@ -170,14 +178,14 @@ const AdminOrders = () => {
               </thead>
 
               <tbody>
-                {orders.map((o, idx) => {
+                {sortedOrders.map((o, idx) => {
                   const isStatusOpen = openStatusId === o.id;
                   const isExpanded = expandedOrderId === o.id;
                   const items = o.items || [];
                   const currentStyle =
                     statusStyles[o.status] || defaultStatusStyle;
                   const openUpward =
-                    orders.length >= 3 && idx >= orders.length - 2;
+                    sortedOrders.length >= 3 && idx >= sortedOrders.length - 2;
 
                   return (
                     <Fragment key={o.id}>

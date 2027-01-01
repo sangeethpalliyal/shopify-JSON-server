@@ -295,7 +295,7 @@
       "total": 199,
       "address": "manappally",
       "payment": "Cash on delivery",
-      "status": "Pending",
+      "status": "Cancelled",
       "createdAt": "2026-12-30T17:36:18.562Z",
       "id": "qXzCz5KiB34"
     },
@@ -341,7 +341,7 @@
       "total": 1007,
       "address": "pulikkattil",
       "payment": "Cash on delivery",
-      "status": "Pending",
+      "status": "Processing",
       "createdAt": "2026-12-30T17:37:08.143Z",
       "id": "thcyExnDa4U"
     },
@@ -365,7 +365,7 @@
       "total": 298,
       "address": "aththanikkal",
       "payment": "Demo online payment",
-      "status": "Processing",
+      "status": "Shipped",
       "createdAt": "2026-12-31T05:50:51.167Z",
       "id": "xdZoUoRTxbM"
     },
@@ -392,9 +392,44 @@
       "status": "Delivered",
       "createdAt": "2026-12-31T06:36:19.178Z",
       "id": "qdEef3pGl9M"
+    },
+    {
+      "userId": "RdZ-N9CKL_w",
+      "customerName": "meenu",
+      "email": "meenu@gmail.com",
+      "items": [
+        {
+          "title": "Nothing Phone (3)",
+          "description": "6.67-inch flexible AMOLED 120 Hz display, Snapdragon 8s Gen 4, Glyph Matrix interface, quad 50 MP camera system, and IP68 water and dust resistance.",
+          "price": 799,
+          "category": "Phones",
+          "image": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:700,cw:1800,ch:1800,q:80,w:1800/oKCVaNktTasR8bo8mJWzjH.jpg",
+          "productId": "p2",
+          "userId": "RdZ-N9CKL_w",
+          "quantity": 2,
+          "id": "Uq-IpF0wwos"
+        }
+      ],
+      "total": 1598,
+      "address": "puthukotta",
+      "payment": "Cash on delivery",
+      "status": "Pending",
+      "createdAt": "2027-01-01T08:12:07.190Z",
+      "id": "uV9q22jGYHc"
     }
   ],
   "cart": [],
-  "wishlist": [],
+  "wishlist": [
+    {
+      "title": "Nothing Phone (3)",
+      "description": "6.67-inch flexible AMOLED 120 Hz display, Snapdragon 8s Gen 4, Glyph Matrix interface, quad 50 MP camera system, and IP68 water and dust resistance.",
+      "price": 799,
+      "category": "Phones",
+      "image": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:700,cw:1800,ch:1800,q:80,w:1800/oKCVaNktTasR8bo8mJWzjH.jpg",
+      "productId": "p2",
+      "userId": "RdZ-N9CKL_w",
+      "id": "0qykRN0_ANw"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
