@@ -10,6 +10,7 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const Cart = () => {
   const items = useCartStore((state) => state.items);
@@ -17,6 +18,8 @@ const Cart = () => {
   const setQuantity = useCartStore((state) => state.setQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const total = useCartStore((state) => state.total);
+
+  usePageTitle("My cart")
 
   useEffect(() => {
     fetchCart();

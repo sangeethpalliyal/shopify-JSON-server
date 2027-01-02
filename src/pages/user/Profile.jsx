@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useAuthStore } from "../../store/useAuthStore";
 import { User, Mail, Shield, Check, Save } from "lucide-react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const Profile = () => {
   const user = useAuthStore((state) => state.user);
@@ -11,6 +12,7 @@ const Profile = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  usePageTitle("My profile")
   const submit = async (e) => {
     e.preventDefault();
     setError("");

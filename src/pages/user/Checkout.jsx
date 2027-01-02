@@ -12,6 +12,7 @@ import {
   ChevronDown,
   Check,
 } from "lucide-react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const Checkout = () => {
   const user = useAuthStore((state) => state.user);
@@ -28,6 +29,7 @@ const Checkout = () => {
   const [error, setError] = useState("");
   const [paymentOpen, setPaymentOpen] = useState(false);
 
+  usePageTitle(busy ? "Placing order..." : "Checkout" )
   const paymentOptions = ["Cash on delivery", "Demo online payment"];
 
   useEffect(() => {

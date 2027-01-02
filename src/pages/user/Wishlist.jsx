@@ -4,11 +4,13 @@ import ProductCard from "../../components/product/ProductCard";
 import { Link } from "react-router-dom";
 import EmptyState from "../../components/common/EmptyState";
 import { Heart, ArrowRight } from "lucide-react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const Wishlist = () => {
   const items = useWishlistStore((state) => state.items);
   const fetchWishlist = useWishlistStore((state) => state.fetchWishlist);
 
+  usePageTitle(`Wishlist`);
   useEffect(() => {
     fetchWishlist();
   }, [fetchWishlist]);

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useAuthStore } from "../../store/useAuthStore";
 import { Link, useNavigate } from "react-router-dom";
 import { ChevronDown, Check } from "lucide-react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const Register = () => {
   const register = useAuthStore((state) => state.register);
@@ -12,7 +13,7 @@ const Register = () => {
   const [accountType, setAccountType] = useState("user");
   const [error, setError] = useState("");
   const [roleOpen, setRoleOpen] = useState(false);
-
+  usePageTitle("Register")
   const accountOptions = [
     { value: "user", label: "Customer" },
     { value: "admin", label: "Admin" },

@@ -12,6 +12,7 @@ import {
 import { useCartStore } from "../../store/useCartStore";
 import { useWishlistStore } from "../../store/useWishlistStore";
 import { api } from "../../services/api";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -22,6 +23,8 @@ const ProductDetails = () => {
   const [product, setProduct] = useState(null);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
+
+  usePageTitle(error || product?.title || "Loading...")
 
   const productFetch = async () => {
     try {

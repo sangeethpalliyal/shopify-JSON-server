@@ -1,8 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Home, ShoppingBag, Compass } from "lucide-react";
+import usePageTitle from "../hooks/usePageTitle";
 
 const NotFount = () => {
+  usePageTitle("404 Not found")
   return (
     <section className="flex min-h-[calc(100vh-4rem)] w-full items-center justify-center bg-black px-4 py-12 text-white">
       <div className="group/card w-full max-w-md divide-y divide-dashed divide-white/20 overflow-hidden rounded-3xl border border-white/15 bg-[#0A0A0A] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/30">

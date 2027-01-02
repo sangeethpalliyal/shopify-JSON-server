@@ -2,8 +2,10 @@ import React, { useEffect } from "react";
 import { useProductStore } from "../../store/useProductStore";
 import ProductCard from "../../components/product/ProductCard";
 import { Link } from "react-router-dom";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const Home = () => {
+  usePageTitle("Home")
   const products = useProductStore((state) => state.products);
   const fetchProducts = useProductStore((state) => state.fetchProducts);
 

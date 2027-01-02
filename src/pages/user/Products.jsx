@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Check,
 } from "lucide-react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const Products = () => {
   const products = useProductStore((state) => state.products);
@@ -19,6 +20,7 @@ const Products = () => {
   const [loading, setLoading] = useState(true);
   const [openMenu, setOpenMenu] = useState(null);
 
+  usePageTitle(`Prodcuts (${products.length})`)
   useEffect(() => {
     let active = true;
     filters.reset();

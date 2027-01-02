@@ -3,6 +3,7 @@ import { useAuthStore } from "../../store/useAuthStore";
 import { useOrderStore } from "../../store/useOrderStore";
 import EmptyState from "../../components/common/EmptyState";
 import { Package, Calendar } from "lucide-react";
+import usePageTitle from "../../hooks/usePageTitle";
 
 const statusStyles = {
   Pending: {
@@ -41,7 +42,12 @@ const Orders = () => {
     fetchOrders();
   }, [fetchOrders]);
 
-  const mine = orders.filter((o) => o.userId === user.id);
+  const mine = orders
+  .filter((o) => o.userId === user.id)
+  .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+
+  usePageTitle(mine.length > 0 ? `My orders (${mine.length})` : "My orders")
 
   return (
     <section className="min-h-[calc(100vh-4rem)] w-full bg-black text-white">
